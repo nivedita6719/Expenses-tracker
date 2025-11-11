@@ -1,0 +1,372 @@
+{
+	"info": {
+		"_postman_id": "expense-tracker-api-collection",
+		"name": "Expense Tracker API",
+		"description": "Complete API collection for Expense Tracker application",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/health",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"health"
+					]
+				},
+				"description": "Check MongoDB connection status"
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Expenses",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/expenses",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"expenses"
+					]
+				},
+				"description": "Get all expenses ordered by date (latest first)"
+			},
+			"response": []
+		},
+		{
+			"name": "Add New Expense - Grocery",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Grocery Shopping\",\n    \"amount\": 125.50,\n    \"category\": \"Food\",\n    \"date\": \"2024-11-12\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/expenses",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"expenses"
+					]
+				},
+				"description": "Add a new expense for grocery shopping"
+			},
+			"response": []
+		},
+		{
+			"name": "Add New Expense - Transportation",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Uber Ride\",\n    \"amount\": 25.00,\n    \"category\": \"Transportation\",\n    \"date\": \"2024-11-12\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/expenses",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"expenses"
+					]
+				},
+				"description": "Add a new expense for transportation"
+			},
+			"response": []
+		},
+		{
+			"name": "Add New Expense - Entertainment",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Netflix Subscription\",\n    \"amount\": 15.99,\n    \"category\": \"Entertainment\",\n    \"date\": \"2024-11-12\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/expenses",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"expenses"
+					]
+				},
+				"description": "Add a new expense for entertainment"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Expense by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/expenses/{{expense_id}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"expenses",
+						"{{expense_id}}"
+					]
+				},
+				"description": "Get a specific expense by ID. Replace {{expense_id}} with actual ID from 'Get All Expenses' response."
+			},
+			"response": []
+		},
+		{
+			"name": "Filter by Category - Food",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/expenses?category=Food",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"expenses"
+					],
+					"query": [
+						{
+							"key": "category",
+							"value": "Food"
+						}
+					]
+				},
+				"description": "Get all expenses in Food category"
+			},
+			"response": []
+		},
+		{
+			"name": "Filter by Category - Transportation",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/expenses?category=Transportation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"expenses"
+					],
+					"query": [
+						{
+							"key": "category",
+							"value": "Transportation"
+						}
+					]
+				},
+				"description": "Get all expenses in Transportation category"
+			},
+			"response": []
+		},
+		{
+			"name": "Filter by Category - Entertainment",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/expenses?category=Entertainment",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"expenses"
+					],
+					"query": [
+						{
+							"key": "category",
+							"value": "Entertainment"
+						}
+					]
+				},
+				"description": "Get all expenses in Entertainment category"
+			},
+			"response": []
+		},
+		{
+			"name": "Filter by Date",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/expenses?date=2024-11-12",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"expenses"
+					],
+					"query": [
+						{
+							"key": "date",
+							"value": "2024-11-12",
+							"description": "Format: YYYY-MM-DD"
+						}
+					]
+				},
+				"description": "Get all expenses on a specific date. Change date as needed."
+			},
+			"response": []
+		},
+		{
+			"name": "Filter by Date Range",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/expenses?startDate=2024-11-01&endDate=2024-11-30",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"expenses"
+					],
+					"query": [
+						{
+							"key": "startDate",
+							"value": "2024-11-01",
+							"description": "Start date (YYYY-MM-DD)"
+						},
+						{
+							"key": "endDate",
+							"value": "2024-11-30",
+							"description": "End date (YYYY-MM-DD)"
+						}
+					]
+				},
+				"description": "Get all expenses within a date range"
+			},
+			"response": []
+		},
+		{
+			"name": "Filter by Category and Date",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/expenses?category=Food&date=2024-11-12",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"expenses"
+					],
+					"query": [
+						{
+							"key": "category",
+							"value": "Food"
+						},
+						{
+							"key": "date",
+							"value": "2024-11-12"
+						}
+					]
+				},
+				"description": "Get expenses matching both category and date"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Expense",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/expenses/{{expense_id}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"expenses",
+						"{{expense_id}}"
+					]
+				},
+				"description": "Delete an expense by ID. Replace {{expense_id}} with actual ID."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "expense_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
+
